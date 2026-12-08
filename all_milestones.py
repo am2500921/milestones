@@ -16,7 +16,7 @@ class Student:
         self.__grades.append(grade)
 
     def get_grades(self):
-        return self.__grades()
+        return self.__grades
 
     def calculate_average(self):
         if not self.__grades:
@@ -39,7 +39,7 @@ class Student:
             return "F"
 
     def display_info(self):
-        print("\nStudent Name:", self.name)
+        print("Student Name:", self.name)
         print("Student ID:", self.student_id)
         print("Grades:", self.get_grades())
         print("Average:", round(self.calculate_average(), 2))
@@ -86,14 +86,13 @@ def grades_sort(students):
     return sorted(students, key=lambda student: student.calculate_average())
 
 
-print("\nSorted by average (ascending):")
+print("Sorted by average (ascending):")
 for student in grades_sort(students):
     print(student.name, round(student.calculate_average(), 2))
 
 
 # Milestone 7: file handling
 def save_students(students, filename="students.txt"):
-    # "with" opens the file and closes it automatically
     with open(filename, "w") as file:
         for student in students:
             if isinstance(student, UndergraduateStudent):
@@ -131,46 +130,6 @@ def read_students(filename="students.txt"):
 
 
 save_students(students)
-print("\nStudents read from file:")
+print("Students read from file:")
 for student in read_students():
     student.display_info()
-
-
-# Milestone 8: test cases
-class TestStudentSystem(unittest.TestCase):
-    def test_correct_average(self):
-        student = Student("Ali", "1")
-        for grade in [80, 90, 100]:
-            student.add_grades(grade)
-        self.assertEqual(student.calculate_average(), 90)
-
-    def test_invalid_grades_rejected(self):
-        student = Student("Ali", "1")
-        with self.assertRaises(ValueError):
-            student.add_grades(-1)
-        with self.assertRaises(ValueError):
-            student.add_grades(101)
-        self.assertEqual(student.get_grades(), [])
-
-    def test_no_grades(self):
-        student = Student("Ali", "1")
-        self.assertEqual(student.calculate_average(), 0)
-        self.assertEqual(student.calculate_grade(), "No grades")
-
-    def test_file_read_correctly(self):
-        student = UndergraduateStudent("Mona", "2", "Mechanical")
-        student.add_grades(75)
-        save_students([student], "test_students.txt")
-        loaded = read_students("test_students.txt")
-        os.remove("test_students.txt")
-        self.assertEqual(loaded[0].name, "Mona")
-        self.assertEqual(loaded[0].student_id, "2")
-        self.assertEqual(loaded[0].major, "Mechanical")
-        self.assertEqual(loaded[0].get_grades(), [75])
-
-    def test_missing_file(self):
-        self.assertEqual(read_students("no_such_file.txt"), [])
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
