@@ -1,5 +1,9 @@
 # Student Grade Management System
 
+## system files:
+full code: https://github.com/am2500921/milestones/blob/debac817d13e02a3e4776cab37fc8f7a56a9d447/all_milestones.py
+test file: https://github.com/am2500921/milestones/blob/debac817d13e02a3e4776cab37fc8f7a56a9d447/TestStudentSystem.py
+
 ## System Description
 This is a system program that stores information about students. It is built with normal Python functions and classes, with no extra libraries needed. Each student has a name, an ID and a list of grades, undergraduates have a major, graduates have program_title, and the program works out their average and letter grade. It creates a readable text file (students.txt) that shows the stored information. The program is designed not to crash when normal problems happen, such as a missing file, a badly written line in the file, or a grade outside the 0 to 100 range, it just shows an error message.
 
